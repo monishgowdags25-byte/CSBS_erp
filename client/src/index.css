@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f4f6fb;
+  --color-primary-100: #e7ecf6;
+  --color-primary-200: #cbd7eb;
+  --color-primary-300: #9fb7dc;
+  --color-primary-400: #6d91ca;
+  --color-primary-500: #4a6fa5;
+  --color-primary-600: #3b5c8f;
+  --color-primary-700: #304a75;
+  --color-primary-800: #2c4062;
+  --color-primary-900: #283752;
+  --color-primary-950: #1a2233;
+  
+  --color-tcs-blue: #1b365d;
+  --color-tcs-gold: #d1a153;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@utility dark-glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility gradient-text {
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, var(--color-primary-700), #4f46e5);
+}
+
+@utility gradient-text-gold {
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #f59e0b, #d97706);
+}
+
+body {
+  @apply antialiased text-slate-800 bg-slate-50 font-sans;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display font-semibold tracking-tight;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
